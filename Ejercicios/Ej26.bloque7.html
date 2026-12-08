@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>E26 - Encuesta tecnológica</title>
+</head>
+<body>
+
+    <h1>Encuesta sobre hábitos tecnológicos</h1>
+
+    <form action="https://httpbin.org/get" method="get">
+
+        <label for="edad">Edad:</label>
+        <input type="number" id="edad" name="edad" min="16" max="99">
+        <br><br>
+
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" name="fecha">
+        <br><br>
+
+        <label for="satisfaccion">Satisfacción (0-10):</label>
+        <input type="range" id="satisfaccion" name="satisfaccion" min="0" max="10">
+        <br><br>
+
+        <label for="color">Color favorito:</label>
+        <input type="color" id="color" name="color">
+        <br><br>
+
+        <p>¿Qué dispositivos utilizas?</p>
+
+        <input type="checkbox" id="movil" name="dispositivos" value="movil">
+        <label for="movil">Móvil</label>
+
+        <input type="checkbox" id="ordenador" name="dispositivos" value="ordenador">
+        <label for="ordenador">Ordenador</label>
+
+        <input type="checkbox" id="tablet" name="dispositivos" value="tablet">
+        <label for="tablet">Tablet</label>
+        <br><br>
+
+        <p>¿Cuánto utilizas Internet?</p>
+
+        <input type="radio" id="poco" name="uso" value="poco">
+        <label for="poco">Poco</label>
+
+        <input type="radio" id="normal" name="uso" value="normal">
+        <label for="normal">Normal</label>
+
+        <input type="radio" id="mucho" name="uso" value="mucho">
+        <label for="mucho">Mucho</label>
+        <br><br>
+
+        <label for="sistema">Sistema operativo:</label>
+        <select id="sistema" name="sistema">
+            <optgroup label="Ordenadores">
+                <option value="windows">Windows</option>
+                <option value="linux">Linux</option>
+            </optgroup>
+
+            <optgroup label="Móviles">
+                <option value="android">Android</option>
+                <option value="ios">iOS</option>
+            </optgroup>
+        </select>
+        <br><br>
+
+        <label for="navegador">Navegador favorito:</label>
+        <input list="navegadores" id="navegador" name="navegador">
+
+        <datalist id="navegadores">
+            <option value="Chrome">
+            <option value="Firefox">
+            <option value="Edge">
+        </datalist>
+        <br><br>
+
+        <button type="submit">Enviar encuesta</button>
+
+    </form>
+
+</body>
+</html>

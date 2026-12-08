@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>E28 - Formulario de matrícula</title>
+</head>
+<body>
+
+    <h1>Formulario de matrícula</h1>
+
+    <form action="https://httpbin.org/post" method="post"
+          enctype="multipart/form-data">
+
+        <fieldset>
+            <legend>Datos personales</legend>
+
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+            <br><br>
+
+            <label for="apellidos">Apellidos:</label>
+            <input type="text" id="apellidos" name="apellidos" required>
+            <br><br>
+
+            <label for="correo">Correo electrónico:</label>
+            <input type="email" id="correo" name="correo" required>
+            <br><br>
+
+            <label for="foto">Subir fotografía:</label>
+            <input type="file" id="foto" name="foto" accept="image/*">
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Datos académicos</legend>
+
+            <label for="curso">Curso:</label>
+            <select id="curso" name="curso" required>
+                <option value="">Selecciona un curso</option>
+                <option value="1dam">1.º DAM</option>
+                <option value="2dam">2.º DAM</option>
+            </select>
+            <br><br>
+
+            <label for="centro">Centro educativo:</label>
+            <input type="text" id="centro" name="centro" required>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Módulos en los que se matricula</legend>
+
+            <input type="checkbox" id="programacion"
+                   name="modulos" value="programacion">
+            <label for="programacion">Programación</label>
+            <br>
+
+            <input type="checkbox" id="bases"
+                   name="modulos" value="bases de datos">
+            <label for="bases">Bases de Datos</label>
+            <br>
+
+            <input type="checkbox" id="sistemas"
+                   name="modulos" value="sistemas informaticos">
+            <label for="sistemas">Sistemas Informáticos</label>
+            <br>
+
+            <input type="checkbox" id="lenguaje"
+                   name="modulos" value="lenguajes de marcas">
+            <label for="lenguaje">Lenguajes de Marcas</label>
+        </fieldset>
+
+        <br>
+
+        <input type="checkbox" id="condiciones"
+               name="condiciones" value="aceptadas" required>
+        <label for="condiciones">Acepto las condiciones de matrícula</label>
+
+        <br><br>
+
+        <button type="submit">Enviar matrícula</button>
+        <button type="reset">Borrar formulario</button>
+
+    </form>
+
+</body>
+</html>

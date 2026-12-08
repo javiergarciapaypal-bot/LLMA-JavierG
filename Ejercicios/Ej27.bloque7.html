@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>E27 - Validación</title>
+</head>
+<body>
+
+    <h1>Encuesta tecnológica con validación</h1>
+
+    <form action="https://httpbin.org/get" method="get">
+
+        <fieldset>
+            <legend>Datos personales</legend>
+
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre"
+                   minlength="3" required>
+            <br><br>
+
+            <label for="edad">Edad:</label>
+            <input type="number" id="edad" name="edad"
+                   min="16" max="99" required>
+            <br><br>
+
+            <label for="cp">Código postal:</label>
+            <input type="text" id="cp" name="cp"
+                   pattern="[0-9]{5}"
+                   title="Introduce 5 números"
+                   required>
+            <br><br>
+
+            <label for="dni">DNI:</label>
+            <input type="text" id="dni" name="dni"
+                   pattern="[0-9]{8}[A-Za-z]"
+                   title="Introduce 8 números y una letra"
+                   required>
+            <br><br>
+
+            <label for="fecha">Fecha de hoy:</label>
+            <input type="date" id="fecha" name="fecha"
+                   value="2026-12-08" readonly>
+        </fieldset>
+
+        <br>
+
+        <fieldset>
+            <legend>Hábitos tecnológicos</legend>
+
+            <label for="satisfaccion">Satisfacción (0-10):</label>
+            <input type="range" id="satisfaccion"
+                   name="satisfaccion" min="0" max="10">
+            <br><br>
+
+            <label for="color">Color favorito:</label>
+            <input type="color" id="color" name="color">
+            <br><br>
+
+            <p>¿Qué dispositivos utilizas?</p>
+
+            <input type="checkbox" id="movil" name="dispositivos" value="movil">
+            <label for="movil">Móvil</label>
+
+            <input type="checkbox" id="ordenador" name="dispositivos" value="ordenador">
+            <label for="ordenador">Ordenador</label>
+
+            <input type="checkbox" id="tablet" name="dispositivos" value="tablet">
+            <label for="tablet">Tablet</label>
+            <br><br>
+
+            <p>¿Cuánto utilizas Internet?</p>
+
+            <input type="radio" id="poco" name="uso" value="poco">
+            <label for="poco">Poco</label>
+
+            <input type="radio" id="normal" name="uso" value="normal">
+            <label for="normal">Normal</label>
+
+            <input type="radio" id="mucho" name="uso" value="mucho">
+            <label for="mucho">Mucho</label>
+            <br><br>
+
+            <label for="sistema">Sistema operativo:</label>
+            <select id="sistema" name="sistema" required>
+                <option value="">Selecciona uno</option>
+                <optgroup label="Ordenadores">
+                    <option value="windows">Windows</option>
+                    <option value="linux">Linux</option>
+                </optgroup>
+                <optgroup label="Móviles">
+                    <option value="android">Android</option>
+                    <option value="ios">iOS</option>
+                </optgroup>
+            </select>
+            <br><br>
+
+            <label for="navegador">Navegador favorito:</label>
+            <input list="navegadores" id="navegador" name="navegador">
+
+            <datalist id="navegadores">
+                <option value="Chrome">
+                <option value="Firefox">
+                <option value="Edge">
+            </datalist>
+        </fieldset>
+
+        <br>
+
+        <button type="submit">Enviar encuesta</button>
+        <button type="reset">Borrar</button>
+
+    </form>
+
+    <!-- El servidor debe validar los datos otra vez porque el usuario puede modificar el formulario desde DevTools. -->
+
+</body>
+</html>
